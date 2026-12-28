@@ -1,0 +1,678 @@
+{
+  "ranAt": "2026-12-28T08:32:33.532Z",
+  "chain": "base",
+  "chainId": 8453,
+  "note": "Read-only. No payment, nothing signed or sent.",
+  "passed": 7,
+  "total": 7,
+  "checks": [
+    {
+      "name": "live 1: WETH deposit() 0.000001 ETH from funded address -> ALLOW with live L1+L2 fee and ETH/USD",
+      "ok": true,
+      "summary": "ALLOW [] gas=45246 l2Wei=271476000000 l1Wei=3099583090 totalEth=0.00000027457558309 totalUsd=0.000419 ethUsd=1527.74836853 rpc=mainnet.base.org"
+    },
+    {
+      "name": "live 1b: bare example payload (Base USDC balanceOf) -> ALLOW with live fees",
+      "ok": true,
+      "summary": "ALLOW [] gas=31535 l2Wei=189210000000 l1Wei=3099583090 totalEth=0.00000019230958309 totalUsd=0.000293 ethUsd=1527.74836853 rpc=mainnet.base.org"
+    },
+    {
+      "name": "live 2: reverting Base USDC transfer -> BLOCK TX_WILL_REVERT with decoded Error(string)",
+      "ok": true,
+      "summary": "BLOCK [\"TX_WILL_REVERT\"] gas=null l2Wei=null l1Wei=3099583090 totalEth=0.00000000309958309 totalUsd=0.000004 ethUsd=1527.74836853 rpc=mainnet.base.org revert=\"ERC20: transfer amount exceeds balance\""
+    },
+    {
+      "name": "live 3: EOA target with calldata -> WARN EOA_WITH_CALLDATA",
+      "ok": true,
+      "summary": "WARN [\"EOA_WITH_CALLDATA\"] gas=21326 l2Wei=127956490498 l1Wei=3099583090 totalEth=0.000000131056073588 totalUsd=0.0002 ethUsd=1527.74836853 rpc=mainnet.base.org"
+    },
+    {
+      "name": "live 4: OFAC-sanctioned to -> BLOCK OFAC_SANCTIONED_ADDRESS",
+      "ok": true,
+      "summary": "BLOCK [\"OFAC_SANCTIONED_ADDRESS\"] gas=21000 l2Wei=126000000000 l1Wei=3099583090 totalEth=0.00000012909958309 totalUsd=0.000197 ethUsd=1527.74836853 rpc=mainnet.base.org"
+    },
+    {
+      "name": "live 4b: value far above sender ETH balance -> BLOCK INSUFFICIENT_ETH_BALANCE",
+      "ok": true,
+      "summary": "BLOCK [\"TX_WILL_REVERT\",\"INSUFFICIENT_ETH_BALANCE\"] gas=null l2Wei=null l1Wei=3099583090 totalEth=0.00000000309958309 totalUsd=0.000004 ethUsd=1527.74836853 rpc=mainnet.base.org bal=0.002752618031449514"
+    },
+    {
+      "name": "live 5: stdio MCP tools/call preflight_base_tx (WETH deposit) -> ALLOW",
+      "ok": true,
+      "summary": "ALLOW [] gas=45246 l2Wei=271476000000 l1Wei=3099583090 totalEth=0.00000027457558309 totalUsd=0.000419 ethUsd=1527.74836853 rpc=mainnet.base.org"
+    }
+  ],
+  "details": {
+    "wethDeposit": {
+      "input": {
+        "from": "0xc3ce1bf56fcb1b1f0caaaefb9587c137ec768f8f",
+        "to": "0x4200000000000000000000000000000000000006",
+        "data": "0xd0e30db0",
+        "value": "1000000000000"
+      },
+      "result": {
+        "verdict": "ALLOW",
+        "safeToSend": true,
+        "chain": "base",
+        "chainId": 8453,
+        "tx": {
+          "from": "0xc3ce1bf56fcb1b1f0caaaefb9587c137ec768f8f",
+          "to": "0x4200000000000000000000000000000000000006",
+          "data": "0xd0e30db0",
+          "valueWei": "1000000000000",
+          "blockTag": "latest"
+        },
+        "usedExamplePayload": false,
+        "willRevert": false,
+        "revertReason": null,
+        "revertDetails": {
+          "kind": "none",
+          "selector": null,
+          "message": null,
+          "panicCode": null,
+          "panicDescription": null,
+          "rawData": null
+        },
+        "simulationReturnData": "0x",
+        "estimatedGas": "45246",
+        "gasPriceWei": "6000000",
+        "maxPriorityFeePerGasWei": "1000000",
+        "l2FeeWei": "271476000000",
+        "l1FeeWei": "3099583090",
+        "totalFeeWei": "274575583090",
+        "l2FeeEth": "0.000000271476",
+        "l1FeeEth": "0.00000000309958309",
+        "totalFeeEth": "0.00000027457558309",
+        "l2FeeUsd": 0.000414,
+        "l1FeeUsd": 0.000004,
+        "totalFeeUsd": 0.000419,
+        "ethPriceUsd": 1527.74836853,
+        "ethOracle": {
+          "feed": "0x71041dddad3595f9ced3dccfbe3d1f4b0a16bb70",
+          "updatedAt": "2026-12-28T08:31:37.000Z",
+          "ageSeconds": 52
+        },
+        "fromBalanceWei": "2752618031449514",
+        "fromBalanceEth": "0.002752618031449514",
+        "valueWei": "1000000000000",
+        "valueEth": "0.000001",
+        "requiredWei": "1274575583090",
+        "balanceSufficient": true,
+        "toIsContract": true,
+        "toCodeSize": 2041,
+        "ofacMatch": false,
+        "sanctions": {
+          "hit": false,
+          "hits": [],
+          "listDate": "12/18/2026",
+          "addressesInList": 127
+        },
+        "riskFlags": [],
+        "reasonCodes": [],
+        "summary": "ALLOW; simulation succeeded; est. gas 45246; total fee 0.00000027457558309 ETH (~$0.000419); balance sufficient",
+        "notes": [
+          "L1 data fee from Base GasPriceOracle predeploy getL1Fee(bytes) on an unsigned EIP-1559 serialization of this tx.",
+          "L2 fee = estimatedGas * current eth_gasPrice. Simulation is read-only (eth_call); nothing is signed or broadcast."
+        ],
+        "checkedAt": "2026-12-28T08:32:29.316Z",
+        "meta": {
+          "cache": {
+            "toCode": "rpc",
+            "codeCache": {
+              "hits": 0,
+              "misses": 1,
+              "entries": 1,
+              "ttlSeconds": 21600
+            }
+          },
+          "rpcUsed": "mainnet.base.org",
+          "rpcRequests": 3,
+          "l1FeeTxBytes": 50
+        }
+      }
+    },
+    "bareExample": {
+      "verdict": "ALLOW",
+      "safeToSend": true,
+      "chain": "base",
+      "chainId": 8453,
+      "tx": {
+        "from": "0xc3ce1bf56fcb1b1f0caaaefb9587c137ec768f8f",
+        "to": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+        "data": "0x70a08231000000000000000000000000c3ce1bf56fcb1b1f0caaaefb9587c137ec768f8f",
+        "valueWei": "0",
+        "blockTag": "latest"
+      },
+      "usedExamplePayload": true,
+      "willRevert": false,
+      "revertReason": null,
+      "revertDetails": {
+        "kind": "none",
+        "selector": null,
+        "message": null,
+        "panicCode": null,
+        "panicDescription": null,
+        "rawData": null
+      },
+      "simulationReturnData": "0x0000000000000000000000000000000000000000000000000000000000250832",
+      "estimatedGas": "31535",
+      "gasPriceWei": "6000000",
+      "maxPriorityFeePerGasWei": "1000000",
+      "l2FeeWei": "189210000000",
+      "l1FeeWei": "3099583090",
+      "totalFeeWei": "192309583090",
+      "l2FeeEth": "0.00000018921",
+      "l1FeeEth": "0.00000000309958309",
+      "totalFeeEth": "0.00000019230958309",
+      "l2FeeUsd": 0.000289,
+      "l1FeeUsd": 0.000004,
+      "totalFeeUsd": 0.000293,
+      "ethPriceUsd": 1527.74836853,
+      "ethOracle": {
+        "feed": "0x71041dddad3595f9ced3dccfbe3d1f4b0a16bb70",
+        "updatedAt": "2026-12-28T08:31:37.000Z",
+        "ageSeconds": 53
+      },
+      "fromBalanceWei": "2752618031449514",
+      "fromBalanceEth": "0.002752618031449514",
+      "valueWei": "0",
+      "valueEth": "0",
+      "requiredWei": "192309583090",
+      "balanceSufficient": true,
+      "toIsContract": true,
+      "toCodeSize": 1852,
+      "ofacMatch": false,
+      "sanctions": {
+        "hit": false,
+        "hits": [],
+        "listDate": "12/18/2026",
+        "addressesInList": 127
+      },
+      "riskFlags": [],
+      "reasonCodes": [],
+      "summary": "ALLOW; simulation succeeded; est. gas 31535; total fee 0.00000019230958309 ETH (~$0.000293); balance sufficient",
+      "notes": [
+        "L1 data fee from Base GasPriceOracle predeploy getL1Fee(bytes) on an unsigned EIP-1559 serialization of this tx.",
+        "L2 fee = estimatedGas * current eth_gasPrice. Simulation is read-only (eth_call); nothing is signed or broadcast."
+      ],
+      "checkedAt": "2026-12-28T08:32:30.080Z",
+      "meta": {
+        "cache": {
+          "toCode": "rpc",
+          "codeCache": {
+            "hits": 0,
+            "misses": 1,
+            "entries": 1,
+            "ttlSeconds": 21600
+          }
+        },
+        "rpcUsed": "mainnet.base.org",
+        "rpcRequests": 3,
+        "l1FeeTxBytes": 78
+      }
+    },
+    "revertingTransfer": {
+      "input": {
+        "from": "0x000000000000000000000000000000000000dead",
+        "to": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+        "data": "0xa9059cbb000000000000000000000000c3ce1bf56fcb1b1f0caaaefb9587c137ec768f8fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+      },
+      "result": {
+        "verdict": "BLOCK",
+        "safeToSend": false,
+        "chain": "base",
+        "chainId": 8453,
+        "tx": {
+          "from": "0x000000000000000000000000000000000000dead",
+          "to": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+          "data": "0xa9059cbb000000000000000000000000c3ce1bf56fcb1b1f0caaaefb9587c137ec768f8fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "valueWei": "0",
+          "blockTag": "latest"
+        },
+        "usedExamplePayload": false,
+        "willRevert": true,
+        "revertReason": "ERC20: transfer amount exceeds balance",
+        "revertDetails": {
+          "kind": "error_string",
+          "selector": "0x08c379a0",
+          "message": "ERC20: transfer amount exceeds balance",
+          "panicCode": null,
+          "panicDescription": null,
+          "rawData": "0x08c379a00000000000000000000000000000000000000000000000000000000000000020000000000000000000000000000000000000000000000000000000000000002645524332303a207472616e7366657220616d6f756e7420657863656564732062616c616e63650000000000000000000000000000000000000000000000000000"
+        },
+        "simulationReturnData": null,
+        "estimatedGas": null,
+        "gasPriceWei": "6000023",
+        "maxPriorityFeePerGasWei": "1000000",
+        "l2FeeWei": null,
+        "l1FeeWei": "3099583090",
+        "totalFeeWei": "3099583090",
+        "l2FeeEth": null,
+        "l1FeeEth": "0.00000000309958309",
+        "totalFeeEth": "0.00000000309958309",
+        "l2FeeUsd": null,
+        "l1FeeUsd": 0.000004,
+        "totalFeeUsd": 0.000004,
+        "ethPriceUsd": 1527.74836853,
+        "ethOracle": {
+          "feed": "0x71041dddad3595f9ced3dccfbe3d1f4b0a16bb70",
+          "updatedAt": "2026-12-28T08:31:37.000Z",
+          "ageSeconds": 53
+        },
+        "fromBalanceWei": "4634825355680671716",
+        "fromBalanceEth": "4.634825355680671716",
+        "valueWei": "0",
+        "valueEth": "0",
+        "requiredWei": "3099583090",
+        "balanceSufficient": true,
+        "toIsContract": true,
+        "toCodeSize": 1852,
+        "ofacMatch": false,
+        "sanctions": {
+          "hit": false,
+          "hits": [],
+          "listDate": "12/18/2026",
+          "addressesInList": 127
+        },
+        "riskFlags": [
+          "TX_WILL_REVERT"
+        ],
+        "reasonCodes": [
+          "TX_WILL_REVERT"
+        ],
+        "summary": "BLOCK; simulation reverted: ERC20: transfer amount exceeds balance; est. gas n/a; total fee 0.00000000309958309 ETH (~$0.000004); balance sufficient",
+        "notes": [
+          "L1 data fee from Base GasPriceOracle predeploy getL1Fee(bytes) on an unsigned EIP-1559 serialization of this tx.",
+          "L2 fee = estimatedGas * current eth_gasPrice. Simulation is read-only (eth_call); nothing is signed or broadcast.",
+          "Transaction reverts in simulation: estimatedGas and l2FeeWei are null; totalFeeWei reflects the L1 data fee only."
+        ],
+        "checkedAt": "2026-12-28T08:32:30.735Z",
+        "meta": {
+          "cache": {
+            "toCode": "rpc",
+            "codeCache": {
+              "hits": 0,
+              "misses": 1,
+              "entries": 1,
+              "ttlSeconds": 21600
+            }
+          },
+          "rpcUsed": "mainnet.base.org",
+          "rpcRequests": 2,
+          "l1FeeTxBytes": 111
+        }
+      }
+    },
+    "eoaWithCalldata": {
+      "input": {
+        "from": "0xc3ce1bf56fcb1b1f0caaaefb9587c137ec768f8f",
+        "to": "0x3333333333333333333333333333333333333333",
+        "data": "0x12345678"
+      },
+      "result": {
+        "verdict": "WARN",
+        "safeToSend": false,
+        "chain": "base",
+        "chainId": 8453,
+        "tx": {
+          "from": "0xc3ce1bf56fcb1b1f0caaaefb9587c137ec768f8f",
+          "to": "0x3333333333333333333333333333333333333333",
+          "data": "0x12345678",
+          "valueWei": "0",
+          "blockTag": "latest"
+        },
+        "usedExamplePayload": false,
+        "willRevert": false,
+        "revertReason": null,
+        "revertDetails": {
+          "kind": "none",
+          "selector": null,
+          "message": null,
+          "panicCode": null,
+          "panicDescription": null,
+          "rawData": null
+        },
+        "simulationReturnData": "0x",
+        "estimatedGas": "21326",
+        "gasPriceWei": "6000023",
+        "maxPriorityFeePerGasWei": "1000000",
+        "l2FeeWei": "127956490498",
+        "l1FeeWei": "3099583090",
+        "totalFeeWei": "131056073588",
+        "l2FeeEth": "0.000000127956490498",
+        "l1FeeEth": "0.00000000309958309",
+        "totalFeeEth": "0.000000131056073588",
+        "l2FeeUsd": 0.000195,
+        "l1FeeUsd": 0.000004,
+        "totalFeeUsd": 0.0002,
+        "ethPriceUsd": 1527.74836853,
+        "ethOracle": {
+          "feed": "0x71041dddad3595f9ced3dccfbe3d1f4b0a16bb70",
+          "updatedAt": "2026-12-28T08:31:37.000Z",
+          "ageSeconds": 54
+        },
+        "fromBalanceWei": "2752618031449514",
+        "fromBalanceEth": "0.002752618031449514",
+        "valueWei": "0",
+        "valueEth": "0",
+        "requiredWei": "131056073588",
+        "balanceSufficient": true,
+        "toIsContract": false,
+        "toCodeSize": 0,
+        "ofacMatch": false,
+        "sanctions": {
+          "hit": false,
+          "hits": [],
+          "listDate": "12/18/2026",
+          "addressesInList": 127
+        },
+        "riskFlags": [
+          "EOA_WITH_CALLDATA"
+        ],
+        "reasonCodes": [
+          "EOA_WITH_CALLDATA"
+        ],
+        "summary": "WARN; simulation succeeded; est. gas 21326; total fee 0.000000131056073588 ETH (~$0.0002); balance sufficient",
+        "notes": [
+          "L1 data fee from Base GasPriceOracle predeploy getL1Fee(bytes) on an unsigned EIP-1559 serialization of this tx.",
+          "L2 fee = estimatedGas * current eth_gasPrice. Simulation is read-only (eth_call); nothing is signed or broadcast."
+        ],
+        "checkedAt": "2026-12-28T08:32:31.374Z",
+        "meta": {
+          "cache": {
+            "toCode": "rpc",
+            "codeCache": {
+              "hits": 0,
+              "misses": 1,
+              "entries": 0,
+              "ttlSeconds": 21600
+            }
+          },
+          "rpcUsed": "mainnet.base.org",
+          "rpcRequests": 3,
+          "l1FeeTxBytes": 45
+        }
+      }
+    },
+    "ofacTo": {
+      "input": {
+        "from": "0xc3ce1bf56fcb1b1f0caaaefb9587c137ec768f8f",
+        "to": "0x8576acc5c05d6ce88f4e49bf65bdf0c62f91353c",
+        "value": "1"
+      },
+      "result": {
+        "verdict": "BLOCK",
+        "safeToSend": false,
+        "chain": "base",
+        "chainId": 8453,
+        "tx": {
+          "from": "0xc3ce1bf56fcb1b1f0caaaefb9587c137ec768f8f",
+          "to": "0x8576acc5c05d6ce88f4e49bf65bdf0c62f91353c",
+          "data": "0x",
+          "valueWei": "1",
+          "blockTag": "latest"
+        },
+        "usedExamplePayload": false,
+        "willRevert": false,
+        "revertReason": null,
+        "revertDetails": {
+          "kind": "none",
+          "selector": null,
+          "message": null,
+          "panicCode": null,
+          "panicDescription": null,
+          "rawData": null
+        },
+        "simulationReturnData": "0x",
+        "estimatedGas": "21000",
+        "gasPriceWei": "6000000",
+        "maxPriorityFeePerGasWei": "1000000",
+        "l2FeeWei": "126000000000",
+        "l1FeeWei": "3099583090",
+        "totalFeeWei": "129099583090",
+        "l2FeeEth": "0.000000126",
+        "l1FeeEth": "0.00000000309958309",
+        "totalFeeEth": "0.00000012909958309",
+        "l2FeeUsd": 0.000192,
+        "l1FeeUsd": 0.000004,
+        "totalFeeUsd": 0.000197,
+        "ethPriceUsd": 1527.74836853,
+        "ethOracle": {
+          "feed": "0x71041dddad3595f9ced3dccfbe3d1f4b0a16bb70",
+          "updatedAt": "2026-12-28T08:31:37.000Z",
+          "ageSeconds": 55
+        },
+        "fromBalanceWei": "2752618031449514",
+        "fromBalanceEth": "0.002752618031449514",
+        "valueWei": "1",
+        "valueEth": "0.000000000000000001",
+        "requiredWei": "129099583091",
+        "balanceSufficient": true,
+        "toIsContract": false,
+        "toCodeSize": 0,
+        "ofacMatch": true,
+        "sanctions": {
+          "hit": true,
+          "hits": [
+            {
+              "role": "to",
+              "address": "0x8576acc5c05d6ce88f4e49bf65bdf0c62f91353c",
+              "name": "Anton Nikolaeyvich ANDREYEV",
+              "programs": [
+                "CYBER2",
+                "ELECTION-EO13848"
+              ],
+              "sdnUid": "29703",
+              "assets": [
+                "ETH"
+              ]
+            }
+          ],
+          "listDate": "12/18/2026",
+          "addressesInList": 127
+        },
+        "riskFlags": [
+          "OFAC_SANCTIONED_ADDRESS"
+        ],
+        "reasonCodes": [
+          "OFAC_SANCTIONED_ADDRESS"
+        ],
+        "summary": "BLOCK; simulation succeeded; est. gas 21000; total fee 0.00000012909958309 ETH (~$0.000197); balance sufficient",
+        "notes": [
+          "L1 data fee from Base GasPriceOracle predeploy getL1Fee(bytes) on an unsigned EIP-1559 serialization of this tx.",
+          "L2 fee = estimatedGas * current eth_gasPrice. Simulation is read-only (eth_call); nothing is signed or broadcast."
+        ],
+        "checkedAt": "2026-12-28T08:32:32.034Z",
+        "meta": {
+          "cache": {
+            "toCode": "rpc",
+            "codeCache": {
+              "hits": 0,
+              "misses": 1,
+              "entries": 0,
+              "ttlSeconds": 21600
+            }
+          },
+          "rpcUsed": "mainnet.base.org",
+          "rpcRequests": 3,
+          "l1FeeTxBytes": 41
+        }
+      }
+    },
+    "insufficientBalance": {
+      "input": {
+        "from": "0xc3ce1bf56fcb1b1f0caaaefb9587c137ec768f8f",
+        "to": "0x4200000000000000000000000000000000000006",
+        "data": "0xd0e30db0",
+        "value": "1000000000000000000000"
+      },
+      "result": {
+        "verdict": "BLOCK",
+        "safeToSend": false,
+        "chain": "base",
+        "chainId": 8453,
+        "tx": {
+          "from": "0xc3ce1bf56fcb1b1f0caaaefb9587c137ec768f8f",
+          "to": "0x4200000000000000000000000000000000000006",
+          "data": "0xd0e30db0",
+          "valueWei": "1000000000000000000000",
+          "blockTag": "latest"
+        },
+        "usedExamplePayload": false,
+        "willRevert": true,
+        "revertReason": "EVM error: OutOfFunds",
+        "revertDetails": {
+          "kind": "message_only",
+          "selector": null,
+          "message": "EVM error: OutOfFunds",
+          "panicCode": null,
+          "panicDescription": null,
+          "rawData": null
+        },
+        "simulationReturnData": null,
+        "estimatedGas": null,
+        "gasPriceWei": "6000000",
+        "maxPriorityFeePerGasWei": "1000000",
+        "l2FeeWei": null,
+        "l1FeeWei": "3099583090",
+        "totalFeeWei": "3099583090",
+        "l2FeeEth": null,
+        "l1FeeEth": "0.00000000309958309",
+        "totalFeeEth": "0.00000000309958309",
+        "l2FeeUsd": null,
+        "l1FeeUsd": 0.000004,
+        "totalFeeUsd": 0.000004,
+        "ethPriceUsd": 1527.74836853,
+        "ethOracle": {
+          "feed": "0x71041dddad3595f9ced3dccfbe3d1f4b0a16bb70",
+          "updatedAt": "2026-12-28T08:31:37.000Z",
+          "ageSeconds": 55
+        },
+        "fromBalanceWei": "2752618031449514",
+        "fromBalanceEth": "0.002752618031449514",
+        "valueWei": "1000000000000000000000",
+        "valueEth": "1000",
+        "requiredWei": "1000000000003099583090",
+        "balanceSufficient": false,
+        "toIsContract": true,
+        "toCodeSize": 2041,
+        "ofacMatch": false,
+        "sanctions": {
+          "hit": false,
+          "hits": [],
+          "listDate": "12/18/2026",
+          "addressesInList": 127
+        },
+        "riskFlags": [
+          "TX_WILL_REVERT",
+          "INSUFFICIENT_ETH_BALANCE"
+        ],
+        "reasonCodes": [
+          "TX_WILL_REVERT",
+          "INSUFFICIENT_ETH_BALANCE"
+        ],
+        "summary": "BLOCK; simulation reverted: EVM error: OutOfFunds; est. gas n/a; total fee 0.00000000309958309 ETH (~$0.000004); balance insufficient",
+        "notes": [
+          "L1 data fee from Base GasPriceOracle predeploy getL1Fee(bytes) on an unsigned EIP-1559 serialization of this tx.",
+          "L2 fee = estimatedGas * current eth_gasPrice. Simulation is read-only (eth_call); nothing is signed or broadcast.",
+          "Transaction reverts in simulation: estimatedGas and l2FeeWei are null; totalFeeWei reflects the L1 data fee only."
+        ],
+        "checkedAt": "2026-12-28T08:32:32.693Z",
+        "meta": {
+          "cache": {
+            "toCode": "rpc",
+            "codeCache": {
+              "hits": 0,
+              "misses": 1,
+              "entries": 1,
+              "ttlSeconds": 21600
+            }
+          },
+          "rpcUsed": "mainnet.base.org",
+          "rpcRequests": 2,
+          "l1FeeTxBytes": 54
+        }
+      }
+    },
+    "stdioMcp": {
+      "verdict": "ALLOW",
+      "safeToSend": true,
+      "chain": "base",
+      "chainId": 8453,
+      "tx": {
+        "from": "0xc3ce1bf56fcb1b1f0caaaefb9587c137ec768f8f",
+        "to": "0x4200000000000000000000000000000000000006",
+        "data": "0xd0e30db0",
+        "valueWei": "1000000000000",
+        "blockTag": "latest"
+      },
+      "usedExamplePayload": false,
+      "willRevert": false,
+      "revertReason": null,
+      "revertDetails": {
+        "kind": "none",
+        "selector": null,
+        "message": null,
+        "panicCode": null,
+        "panicDescription": null,
+        "rawData": null
+      },
+      "simulationReturnData": "0x",
+      "estimatedGas": "45246",
+      "gasPriceWei": "6000000",
+      "maxPriorityFeePerGasWei": "1000000",
+      "l2FeeWei": "271476000000",
+      "l1FeeWei": "3099583090",
+      "totalFeeWei": "274575583090",
+      "l2FeeEth": "0.000000271476",
+      "l1FeeEth": "0.00000000309958309",
+      "totalFeeEth": "0.00000027457558309",
+      "l2FeeUsd": 0.000414,
+      "l1FeeUsd": 0.000004,
+      "totalFeeUsd": 0.000419,
+      "ethPriceUsd": 1527.74836853,
+      "ethOracle": {
+        "feed": "0x71041dddad3595f9ced3dccfbe3d1f4b0a16bb70",
+        "updatedAt": "2026-12-28T08:31:37.000Z",
+        "ageSeconds": 56
+      },
+      "fromBalanceWei": "2752618031449514",
+      "fromBalanceEth": "0.002752618031449514",
+      "valueWei": "1000000000000",
+      "valueEth": "0.000001",
+      "requiredWei": "1274575583090",
+      "balanceSufficient": true,
+      "toIsContract": true,
+      "toCodeSize": 2041,
+      "ofacMatch": false,
+      "sanctions": {
+        "hit": false,
+        "hits": [],
+        "listDate": "12/18/2026",
+        "addressesInList": 127
+      },
+      "riskFlags": [],
+      "reasonCodes": [],
+      "summary": "ALLOW; simulation succeeded; est. gas 45246; total fee 0.00000027457558309 ETH (~$0.000419); balance sufficient",
+      "notes": [
+        "L1 data fee from Base GasPriceOracle predeploy getL1Fee(bytes) on an unsigned EIP-1559 serialization of this tx.",
+        "L2 fee = estimatedGas * current eth_gasPrice. Simulation is read-only (eth_call); nothing is signed or broadcast."
+      ],
+      "checkedAt": "2026-12-28T08:32:33.371Z",
+      "meta": {
+        "cache": {
+          "toCode": "rpc",
+          "codeCache": {
+            "hits": 0,
+            "misses": 1,
+            "entries": 1,
+            "ttlSeconds": 21600
+          }
+        },
+        "rpcUsed": "mainnet.base.org",
+        "rpcRequests": 3,
+        "l1FeeTxBytes": 50
+      }
+    }
+  }
+}

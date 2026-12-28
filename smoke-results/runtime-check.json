@@ -1,0 +1,169 @@
+{
+  "bundle": {
+    "bytes": 1234263,
+    "ofacBundled": 127,
+    "ofacExpected": 127,
+    "hasFs": false,
+    "hasThirdParty": false
+  },
+  "failClosed503": {
+    "status": 503,
+    "body": {
+      "error": "MISCONFIGURED",
+      "reason": "X402_PAY_TO_UNSET",
+      "message": "X402_PAY_TO is not set. Set it to the public 0x payout address that should receive payments.",
+      "charged": false,
+      "settled": false
+    },
+    "cors": "*"
+  },
+  "workerdChecks": [
+    {
+      "name": "bundle: all 127 OFAC addresses statically bundled",
+      "ok": true,
+      "detail": "127/127"
+    },
+    {
+      "name": "bundle: 0 Node fs/createRequire",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "bundle: 0 third-party APIs",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "workerd: unset X402_PAY_TO fails closed with HTTP 503 + CORS",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "workerd GET /",
+      "ok": true,
+      "detail": "HTTP 200"
+    },
+    {
+      "name": "workerd GET /health",
+      "ok": true,
+      "detail": "HTTP 200"
+    },
+    {
+      "name": "workerd GET /.well-known/x402.json",
+      "ok": true,
+      "detail": "HTTP 200"
+    },
+    {
+      "name": "workerd GET /.well-known/x402",
+      "ok": true,
+      "detail": "HTTP 200"
+    },
+    {
+      "name": "workerd GET /.well-known/mcp.json",
+      "ok": true,
+      "detail": "HTTP 200"
+    },
+    {
+      "name": "workerd GET /.well-known/mcp/server-card.json",
+      "ok": true,
+      "detail": "HTTP 200"
+    },
+    {
+      "name": "workerd GET /openapi.json",
+      "ok": true,
+      "detail": "HTTP 200"
+    },
+    {
+      "name": "workerd GET /llms.txt",
+      "ok": true,
+      "detail": "HTTP 200"
+    },
+    {
+      "name": "workerd GET /example",
+      "ok": true,
+      "detail": "HTTP 200"
+    },
+    {
+      "name": "workerd OPTIONS CORS expose headers",
+      "ok": true,
+      "detail": "PAYMENT-REQUIRED, PAYMENT-RESPONSE, X-PAYMENT-RESPONSE, X-Guard-Receipt-Signature, X-Guard-Receipt-Key-Id, X-Guard-Receipt-Timestamp"
+    },
+    {
+      "name": "workerd POST /mcp tools/list returns preflight_base_tx",
+      "ok": true,
+      "detail": "preflight_base_tx"
+    },
+    {
+      "name": "workerd GET /v1/tx-preflight -> 402 v2 (5000)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "x402-preflight /v1/tx-preflight discovery score === 100/100",
+      "ok": true,
+      "detail": "verdict=pass score=100/100"
+    },
+    {
+      "name": "workerd GET /v1/tx-preflight?from=0x12 -> free 400",
+      "ok": true,
+      "detail": "HTTP 400"
+    },
+    {
+      "name": "workerd POST /mcp tools/call points to paid x402 endpoint",
+      "ok": true,
+      "detail": "PAYMENT_REQUIRED_FOR_REMOTE_EXECUTION"
+    },
+    {
+      "name": "workerd /.well-known/x402.json advertises 5000 atomic on eip155:8453",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "workerd unknown route -> 404 + CORS",
+      "ok": true,
+      "detail": "HTTP 404"
+    }
+  ],
+  "preflightScores": {
+    "/v1/tx-preflight": {
+      "verdict": "pass",
+      "discoveryScore": 100,
+      "version": 2,
+      "checks": [
+        {
+          "id": "wellKnownX402",
+          "status": "pass",
+          "message": "/.well-known/x402.json: present and valid JSON",
+          "points": 30,
+          "max": 30
+        },
+        {
+          "id": "wellKnownMcp",
+          "status": "pass",
+          "message": "/.well-known/mcp.json: present and valid JSON",
+          "points": 20,
+          "max": 20
+        },
+        {
+          "id": "openapi",
+          "status": "pass",
+          "message": "/openapi.json: present and valid JSON",
+          "points": 25,
+          "max": 25
+        },
+        {
+          "id": "cors",
+          "status": "pass",
+          "message": "CORS exposes payment headers",
+          "points": 25,
+          "max": 25
+        }
+      ]
+    }
+  },
+  "summary": {
+    "passed": 21,
+    "total": 21,
+    "allPassed": true
+  }
+}

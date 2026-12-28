@@ -1,0 +1,50 @@
+{
+  "name": "x402-base-tx-preflight",
+  "version": "1.0.0",
+  "description": "Base transaction simulation, revert decoder & L2+L1 data fee estimator (Cloudflare Worker x402 v2 + stdio/HTTP MCP server): eth_call simulation with Error(string)/Panic/custom revert decoding, eth_estimateGas + gasPrice L2 fee, GasPriceOracle L1 data fee, Chainlink ETH/USD, balance, EOA-with-calldata and bundled OFAC checks via direct Base RPC, returning a deterministic ALLOW/WARN/BLOCK verdict.",
+  "type": "module",
+  "bin": {
+    "x402-base-tx-preflight": "./built/mcp-stdio.js"
+  },
+  "exports": {
+    ".": "./built/app.js",
+    "./worker": "./built/worker.js",
+    "./mcp": "./built/mcp-core.js"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json && chmod +x built/mcp-stdio.js",
+    "typecheck": "tsc -p tsconfig.json --noEmit && tsc -p tsconfig.test.json --noEmit",
+    "test": "npm run build && node --test test/*.test.mjs",
+    "mcp:stdio": "node built/mcp-stdio.js",
+    "smoke:live": "node scripts/live-smoke.mjs",
+    "check:runtime": "node scripts/runtime-check-dev.mjs",
+    "scan:secrets": "node scripts/secret-scan.mjs"
+  },
+  "dependencies": {
+    "@coinbase/x402": "^2.1.0",
+    "@x402/core": "^2.31.0",
+    "@x402/evm": "^2.31.0",
+    "@x402/extensions": "^2.32.0",
+    "@x402/hono": "^2.31.0",
+    "hono": "^4.13.18"
+  },
+  "devDependencies": {
+    "typescript": "^5.9.0",
+    "@types/node": "^24.0.0",
+    "wrangler": "^4.166.0"
+  },
+  "engines": {
+    "node": ">=22.13"
+  },
+  "license": "MIT",
+  "keywords": [
+    "x402",
+    "mcp",
+    "base",
+    "tx-simulation",
+    "gas-estimation",
+    "wallet-security",
+    "cloudflare-workers",
+    "ai-agents"
+  ]
+}
